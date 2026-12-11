@@ -335,7 +335,7 @@ export function Footer() {
         </div>
         <div>
           <h4>Company</h4>
-          <a href="/company#team">Team</a>
+          <a href="/team">Team</a>
           {[
             ["About us", "/company"],
             ["Contact", "/contact"],

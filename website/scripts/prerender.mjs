@@ -17,7 +17,7 @@ try {
     throw new Error(
       "Run vite build before prerendering to obtain a fresh HTML template.",
     );
-  for (const route of [...siteRoutes, "/404"]) {
+  for (const route of [...siteRoutes, "/team", "/404"]) {
     const body = renderToString(
       React.createElement(
         MemoryRouter,
@@ -37,11 +37,11 @@ try {
       .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
       .replace(
         /<title>.*?<\/title>/,
-        `<title>${titleFor(route)} — Factmend</title>`,
+        `<title>${route === "/team" ? "Team" : titleFor(route)} — Factmend</title>`,
       )
       .replace(
         /(<meta property="og:title" content=")[^"]*/,
-        `$1${titleFor(route)} — Factmend`,
+        `$1${route === "/team" ? "Team" : titleFor(route)} — Factmend`,
       );
     html = html
       .replace(/(<meta name="description" content=")[^"]*/, `$1${escaped}`)
