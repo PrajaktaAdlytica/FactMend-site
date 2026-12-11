@@ -1,3 +1,4 @@
+import { Team } from "./Team";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { modules, pages, resources, lifecycle } from "./data";
@@ -930,6 +931,7 @@ function CompanySections() {
           />
         </div>
       </section>
+      <Team />
       <section className="company-status" data-chapter>
         <div className="wrap split">
           <div data-reveal>
